@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل الشامل للامن السيبراني- جامعة الفارابي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #2a4d8e;
+            --accent: #ff6b35;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            height: 80px;
+            background-color: white;
+            padding: 5px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-placeholder {
+            width: 120px;
+            height: 70px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            border: 1px dashed var(--primary);
+        }
+        
+        .header-text {
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            background-color: #f8f9fa;
+        }
+        
+        /* Main Content */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(26, 42, 108, 0.85), rgba(42, 77, 142, 0.85)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+			background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Section Styles */
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            scroll-margin-top: 120px;
+        }
+        
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--secondary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h2 i {
+            color: var(--accent);
+        }
+        
+        .section h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tip-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-right: 4px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tip-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tip-card h4 i {
+            color: var(--accent);
+        }
+        
+        .warning {
+            background-color: #fff3e0;
+            border-right: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .warning h4 {
+            color: #e65100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .important {
+            background-color: #e8f5e9;
+            border-right: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .important h4 {
+            color: #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2.5rem 0 1.5rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            width: 90%;
+            max-width: 1200px;
+			margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .signature {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: #e55a2b;
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links a {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-links a {
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+            <div class="header-text">
+                <h1>الدليل الشامل للامن السيبراني</h1>
+                <p class="subtitle">جامعة الفارابي-قسم علوم الامن السيبراني</p>
+            </div>
+       
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#passwords" class="active">كلمات المرور</a></li>
+                <li><a href="#malware">البرمجيات الخبيثة</a></li>
+                <li><a href="#browsing">التصفح الآمن</a></li>
+                <li><a href="#networks">الشبكات والاتصالات</a></li>
+                <li><a href="#social">وسائل التواصل</a></li>
+                <li><a href="#mobile">الأجهزة المحمولة</a></li>
+                <li><a href="#backup">النسخ الاحتياطي</a></li>
+                <li><a href="#phishing">التصيد الاحتيالي</a></li>
+            </ul>
+        </div>
+    </nav>
+	<div class="container">
+        <section class="hero">
+            <h2>حماية شاملة في العالم الرقمي</h2>
+            <p>مرحباً بكم في المركز الشامل للأمن السيبراني. نقدم لكم دليلاً متكاملاً للحفاظ على أمنكم الرقمي وحماية بياناتكم من أحدث التهديدات الإلكترونية.</p>
+            <a href="#passwords" class="btn">ابدأ رحلة الأمان الرقمي</a>
+        </section>
+
+        <!-- كلمات المرور -->
+        <section id="passwords" class="section">
+            <h2><i class="fas fa-key"></i> كلمات المرور والأمان</h2>
+            
+            <p>كلمات المرور هي خط الدفاع الأول لحماية حساباتك وبياناتك الشخصية. إهمال أمان كلمات المرور يعرضك لخطر الاختراق وسرقة الهوية.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-lock"></i> إنشاء كلمات مرور قوية</h4>
+                    <p>استخدم مزيجاً من الأحرف الكبيرة والصغيرة، الأرقام، والرموز الخاصة. تجنب استخدام المعلومات الشخصية مثل تاريخ الميلاد أو أسماء الأقارب.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-sync-alt"></i> تغيير كلمات المرور بانتظام</h4>
+                    <p>غير كلمات المرور كل 3-6 أشهر، خاصة للحسابات المهمة مثل البريد الإلكتروني والحسابات البنكية.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-user-lock"></i> استخدام مدير كلمات المرور</h4>
+                    <p>استخدم تطبيقات إدارة كلمات المرور مثل LastPass أو Bitwarden لتخزين كلمات مرور قوية وفريدة لكل حساب.</p>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <h4><i class="fas fa-exclamation-triangle"></i> تحذيرات هامة</h4>
+                <p>لا تستخدم نفس كلمة المرور لحسابات متعددة. لا تشارك كلمات المرور مع任何人. تجنب حفظ كلمات المرور في المتصفح بدون حماية.</p>
+            </div>
+            
+            <h3>المصادقة متعددة العوامل (MFA)</h3>
+            <p>تفعيل المصادقة متعددة العوامل يضيف طبقة حماية إضافية لحساباتك. حتى إذا تم اختراق كلمة المرور، سيبقى حسابك محمياً.</p>
+            
+            <div class="important">
+                <h4><i class="fas fa-lightbulb"></i> نصائح إضافية</h4>
+                <p>استخدم عبارات مرور طويلة يسهل تذكرها. تجنب استخدام كلمات المرور الشائعة مثل "123456" أو "password". قم بتفعيل التنبيهات لأي محاولة تسجيل دخول غير معتادة.</p>
+            </div>
+        </section>
+
+        <!-- البرمجيات الخبيثة -->
+        <section id="malware" class="section">
+            <h2><i class="fas fa-shield-alt"></i> الحماية من البرمجيات الخبيثة</h2>
+            
+            <p>البرمجيات الخبيثة تشمل الفيروسات، برامج الفدية، أحصنة طروادة، وبرامج التجسس التي تهدد أجهزتك وبياناتك.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-desktop"></i> استخدام برامج مكافحة الفيروسات</h4>
+                    <p>ثبت برنامج مكافحة فيروسات موثوقاً وقم بتحديثه بانتظام. قم بإجراء فحوصات دورية للكشف عن أي تهديدات.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-sync"></i> تحديث النظام والبرامج</h4>
+                    <p>حافظ على تحديث نظام التشغيل وجميع التطبيقات. التحديثات تحتوي على إصلاحات للثغرات الأمنية المعروفة.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-download"></i> الحذر عند تحميل البرامج</h4>
+                    <p>قم بتحميل البرامج فقط من المصادر الرسمية الموثوقة. تجنب البرامج المقرصنة أو المشبوهة.</p>
+                </div>
+            </div>
+            
+            <h3>التعرف على علامات الإصابة</h3>
+            <p>تعلم كيفية التعرف على علامات إصابة جهازك بالبرمجيات الخبيثة مثل بطء الأداء غير المبرر، ظهور نوافذ منبثقة غريبة، أو تغييرات في إعدادات النظام.</p>
+			<div class="warning">
+                <h4><i class="fas fa-exclamation-triangle"></i> برامج الفدية</h4>
+                <p>برامج الفدية تشفر ملفاتك وتطلب فدية لاستعادتها. احتفظ بنسخ احتياطية منتظمة لتجنب فقدان بياناتك بشكل دائم.</p>
+            </div>
+        </section>
+
+        <!-- التصفح الآمن -->
+        <section id="browsing" class="section">
+            <h2><i class="fas fa-globe"></i> التصفح الآمن للإنترنت</h2>
+            
+            <p>التصفح الآمن يتطلب وعياً بالمخاطر المحتملة واتباع أفضل الممارسات لحماية خصوصيتك وأمانك على الإنترنت.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-lock"></i> استخدام HTTPS</h4>
+                    <p>تأكد من أن المواقع التي تزورها تستخدم بروتوكول HTTPS، خاصة عند إدخال معلومات حساسة.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-cookie"></i> إدارة الكوكيز</h4>
+                    <p>قم بحذف الكوكيز بانتظام واستخدم وضع التصفح الخاص للأنشطة الحساسة. تحكم في إعدادات الخصوصية للمواقع.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-shield-alt"></i> استخدام إضافات الأمان</h4>
+                    <p>ثبت إضافات المتصفح التي تحسن الأمان مثل ad-blockers وprivacy-focused extensions.</p>
+                </div>
+            </div>
+            
+            <h3>الحماية من التتبع</h3>
+            <p>استخدم أدوات منع التتبع لحماية خصوصيتك. تجنب المواقع التي تطلب معلومات شخصية غير ضرورية.</p>
+            
+            <div class="important">
+                <h4><i class="fas fa-lightbulb"></i> نصائح للتصفح الآمن</h4>
+                <p>لا تنقر على الروابط المشبوهة في الإيميلات أو الرسائل. تحقق من عناوين URL قبل إدخال أي معلومات. استخدم محركات البحث الآمنة التي تحترم الخصوصية.</p>
+            </div>
+        </section>
+
+        <!-- الشبكات والاتصالات -->
+        <section id="networks" class="section">
+            <h2><i class="fas fa-wifi"></i> الشبكات والاتصالات الآمنة</h2>
+            
+            <p>اتصالات الشبكة غير الآمنة تعرض بياناتك لخطر الاعتراض والسرقة. اتبع هذه الإرشادات لحماية اتصالاتك.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-network-wired"></i> تأمين شبكة الواي فاي</h4>
+                    <p>استخدم تشفير WPA3 لشبكة الواي فاي المنزلية. غير كلمة المرور الافتراضية للراوتر.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-user-secret"></i> استخدام VPN</h4>
+                    <p>استخدم شبكة VPN موثوقة عند الاتصال بشبكات الواي فاي العامة. VPN تشفر اتصالك وتحمي خصوصيتك.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-ban"></i> تجنب الشبكات العامة</h4>
+                    <p>تجنب إجراء معاملات حساسة عند الاتصال بشبكات الواي فاي العامة. استخدم شبكة الهاتف المحمول بدلاً منها.</p>
+                </div>
+            </div>
+            
+            <h3>تأمين الأجهزة المتصلة بالشبكة</h3>
+            <p>أجهزة إنترنت الأشياء (IoT) مثل الكاميرات والأجهزة الذكية تشكل نقطة ضعف أمنية. تأكد من تحديثها وتأمينها بشكل صحيح.</p>
+        </section>
+
+        <!-- وسائل التواصل -->
+        <section id="social" class="section">
+            <h2><i class="fas fa-share-alt"></i> الأمان على وسائل التواصل الاجتماعي</h2>
+            
+            <p>وسائل التواصل الاجتماعي تحمل مخاطر أمنية وخصوصية كبيرة. حماية حسابك ومعلوماتك الشخصية تتطلب وعياً واهتماماً.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-cog"></i> ضبط إعدادات الخصوصية</h4>
+                    <p>راجع وعدل إعدادات الخصوصية بانتظام. حدد من يمكنه رؤية منشوراتك ومعلوماتك الشخصية.</p>
+					</div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-info-circle"></i> الحد من المعلومات الشخصية</h4>
+                    <p>لا تشارك معلومات شخصية حساسة مثل عنوان المنزل أو رقم الهاتف أو تفاصيل السفر على العلن.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-user-check"></i> التحقق من الهوية</h4>
+                    <p>كن حذراً من الطلبات والرسائل من أشخاص غير معروفين. تحقق من هوية الأشخاص قبل قبول طلبات الصداقة.</p>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <h4><i class="fas fa-exclamation-triangle"></i> التنمر الإلكتروني والتصيد</h4>
+                <p>كن على دراية بمخاطر التنمر الإلكتروني والتصيد عبر وسائل التواصل. لا تتفاعل مع الرسائل المشبوهة أو الضارة.</p>
+            </div>
+        </section>
+
+        <!-- الأجهزة المحمولة -->
+        <section id="mobile" class="section">
+            <h2><i class="fas fa-mobile-alt"></i> أمان الأجهزة المحمولة</h2>
+            
+            <p>الهواتف الذكية والأجهزة اللوحية تحتوي على كميات هائلة من البيانات الشخصية. حمايتها ضرورية للحفاظ على خصوصيتك.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-lock"></i> تأمين الشاشة</h4>
+                    <p>استخدم قفل شاشة قوياً مثل نمط PIN معقد، أو بصمة الإصبع، أو التعرف على الوجه. تجنب استخدام 1234 أو 0000.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-download"></i> تحميل التطبيقات الآمنة</h4>
+                    <p>قم بتحميل التطبيقات فقط من متاجر التطبيقات الرسمية. اقرأ التقييمات والأذونات قبل التثبيت.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-bluetooth"></i> إدارة اتصالات البلوتوث والواي فاي</h4>
+                    <p>أوقف تشغيل البلوتوث والواي فاي عندما لا تحتاج them. تجنب الاتصال بشبكات وايفاي عامة غير موثوقة.</p>
+                </div>
+            </div>
+            
+            <h3>حماية البيانات على الأجهزة المحمولة</h3>
+            <p>قم بتشفير بيانات جهازك وقم بعمل نسخ احتياطية منتظمة. استخدم تطبيقات لإيجاد جهازك عن بُعد أو مسح بياناته في حالة السرقة.</p>
+        </section>
+
+        <!-- النسخ الاحتياطي -->
+        <section id="backup" class="section">
+            <h2><i class="fas fa-save"></i> النسخ الاحتياطي للبيانات</h2>
+            
+            <p>النسخ الاحتياطي المنتظم يحميك من فقدان البيانات بسبب الأعطال التقنية أو برامج الفدية أو السرقة.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-cloud"></i> النسخ الاحتياطي السحابي</h4>
+                    <p>استخدم خدمات تخزين سحابي موثوقة مثل Google Drive أو iCloud أو OneDrive للنسخ الاحتياطي التلقائي.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-hdd"></i> النسخ الاحتياطي المحلي</h4>
+                    <p>احتفظ بنسخ احتياطية على أقراص خارجية أو أجهزة تخزين محلية. افصلها عن الجهاز بعد النسخ للحماية من برامج الفدية.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-history"></i> جدولة النسخ الاحتياطي</h4>
+                    <p>اضبط نسخ احتياطي تلقائي منتظم. بالنسبة للبيانات الهامة، قم بالنسخ الاحتياطي أسبوعياً أو يومياً.</p>
+                </div>
+            </div>
+            
+            <div class="important">
+                <h4><i class="fas fa-lightbulb"></i> استراتيجية 3-2-1</h4>
+                <p>اتبع استراتيجية 3-2-1 للنسخ الاحتياطي: 3 نسخ من البيانات، على 2 وسيط تخزين مختلفين، مع نسخة واحدة خارج الموقع.</p>
+            </div>
+        </section>
+		<!-- التصيد الاحتيالي -->
+        <section id="phishing" class="section">
+            <h2><i class="fas fa-fish"></i> الحماية من التصيد الاحتيالي</h2>
+            
+            <p>هجمات التصيد الاحتيالي تحاول خداعك للكشف عن معلومات حساسة مثل كلمات المرور أو تفاصيل البطاقة الائتمانية.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-envelope"></i> التعرف على رسائل التصيد</h4>
+                    <p>انتبه للرسائل التي تطلب معلومات شخصية، تحتوي على أخطاء إملائية، أو تخلق إحساساً بالإلحاع.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-link"></i> التحقق من الروابط</h4>
+                    <p>مرر مؤشر الفأرة فوق الروابط لرؤية العنوان الحقيقي قبل النقر. لا تنقر على روابط في رسائل مشبوهة.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4><i class="fas fa-phone"></i> التصيد عبر الهاتف</h4>
+                    <p>كن حذراً من المكالمات الهاتفية التي تطلب معلومات شخصية. لا تعطي أي معلومات عبر الهاتف إلا إذا كنت متأكداً من هوية المتصل.</p>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <h4><i class="fas fa-exclamation-triangle"></i> التصيد المستهدف</h4>
+                <p>هجمات التصيد المستهدف (Spear Phishing) تكون شخصية ومصممة خصيصاً لضحية معينة. كن شديد الحذر مع الرسائل الشخصية التي تطلب معلومات.</p>
+            </div>
+            
+            <h3>الإبلاغ عن محاولات التصيد</h3>
+            <p>إذا تلقيت رسالة تصيد، لا تتفاعل معها وأبلغ عنها للجهة المزورة (مثل البنك أو شركة التواصل الاجتماعي). ساعد في حماية الآخرين بالإبلاغ.</p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>جميع الحقوق محفوظة &copy; دليل الامن السيبراني-جامعة الفارابي</p>
+            <div class="signature">
+                <p>تم التصميم والبرمجة بواسطة: أحمد جاسم - 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // التنقل بين الأقسام
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // إزالة النشاط من جميع الروابط
+                document.querySelectorAll('.nav-links a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // إضافة النشاط للرابط المحدد
+                this.classList.add('active');
+                
+                // التمرير للنقطة المطلوبة
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // زر العودة للأعلى
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // تحديث الرابط النشط أثناء التمرير
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.section');
+			sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === #${current}) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
